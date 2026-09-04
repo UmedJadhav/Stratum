@@ -1,0 +1,9 @@
+[package]
+name = "stratum-format"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Bounded, checked, versioned Stratum record codec"
+
+[lints]
+workspace = true
