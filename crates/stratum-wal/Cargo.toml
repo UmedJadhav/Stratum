@@ -1,0 +1,12 @@
+[package]
+name = "stratum-wal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stratum-storage = { path = "../stratum-storage" }
+stratum-format = { path = "../stratum-format" }
+
+[lints]
+workspace = true

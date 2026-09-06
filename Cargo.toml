@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/stratum-lab", "crates/stratum-storage", "crates/stratum-format"]
+members = ["crates/stratum-lab", "crates/stratum-storage", "crates/stratum-format", "crates/stratum-wal"]
 resolver = "3"
 
 [workspace.package]
