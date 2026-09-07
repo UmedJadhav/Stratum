@@ -1,0 +1,13 @@
+[package]
+name = "stratum-table"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Checked immutable sorted tables with bounded ordinary reads"
+
+[dependencies]
+stratum-bloom = { path = "../stratum-bloom" }
+stratum-format = { path = "../stratum-format" }
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "stratum-bloom"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stratum-format = { path = "../stratum-format" }
+
+# Deny unsafe everywhere; allow only the reviewed simd module.
+# The workspace-wide forbid remains unchanged for every safe storage crate.
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = "warn"
+undocumented_unsafe_blocks = "deny"
