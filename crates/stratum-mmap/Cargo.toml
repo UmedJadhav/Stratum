@@ -1,0 +1,16 @@
+[package]
+name = "stratum-mmap"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Owner-bound immutable SSTable mappings with checked shared decoding"
+
+[dependencies]
+stratum-table = { path = "../stratum-table" }
+stratum-format = { path = "../stratum-format" }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = "warn"

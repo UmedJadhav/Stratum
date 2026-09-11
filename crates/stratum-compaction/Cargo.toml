@@ -1,0 +1,11 @@
+[package]
+name = "stratum-compaction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stratum-table = { path = "../stratum-table" }
+
+[lints]
+workspace = true
