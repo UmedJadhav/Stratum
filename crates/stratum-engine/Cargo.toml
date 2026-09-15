@@ -1,0 +1,20 @@
+[package]
+name = "stratum-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stratum-mmap = { path = "../stratum-mmap" }
+stratum-compaction = { path = "../stratum-compaction" }
+stratum-storage = { path = "../stratum-storage" }
+stratum-format = { path = "../stratum-format" }
+stratum-wal = { path = "../stratum-wal" }
+stratum-table = { path = "../stratum-table" }
+
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = "warn"
