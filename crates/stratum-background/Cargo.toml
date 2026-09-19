@@ -1,0 +1,12 @@
+[package]
+name = "stratum-background"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stratum-engine = { path = "../stratum-engine" }
+stratum-queue = { path = "../stratum-queue" }
+
+[lints]
+workspace = true
