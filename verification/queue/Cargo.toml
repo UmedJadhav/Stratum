@@ -1,0 +1,10 @@
+[package]
+name = "stratum-queue-verification"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+loom = "=0.7.2"
