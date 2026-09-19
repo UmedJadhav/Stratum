@@ -1,0 +1,9 @@
+[package]
+name = "stratum-uring"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+[lints.rust]
+unsafe_code = "deny"
+[lints.clippy]
+all = "warn"
