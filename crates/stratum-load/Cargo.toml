@@ -1,0 +1,14 @@
+[package]
+name = "stratum-load"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stratum-protocol = { path = "../stratum-protocol" }
+
+[dev-dependencies]
+stratum-net = { path = "../stratum-net" }
+
+[lints]
+workspace = true

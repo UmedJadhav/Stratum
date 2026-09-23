@@ -1,0 +1,19 @@
+[package]
+name = "stratum-net"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+[dependencies]
+stratum-shard = { path = "../stratum-shard" }
+stratum-protocol = { path = "../stratum-protocol" }
+stratum-storage = { path = "../stratum-storage" }
+stratum-background = { path = "../stratum-background" }
+stratum-engine = { path = "../stratum-engine" }
+stratum-wal = { path = "../stratum-wal" }
+[lints.rust]
+unsafe_code = "deny"
+[lints.clippy]
+all = "warn"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+stratum-uring = { path = "../stratum-uring" }

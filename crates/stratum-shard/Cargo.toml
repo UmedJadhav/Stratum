@@ -1,0 +1,16 @@
+[package]
+name = "stratum-shard"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stratum-protocol = { path = "../stratum-protocol" }
+stratum-background = { path = "../stratum-background" }
+stratum-format = { path = "../stratum-format" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+stratum-engine = { path = "../stratum-engine" }
