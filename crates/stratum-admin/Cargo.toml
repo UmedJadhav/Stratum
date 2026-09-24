@@ -1,0 +1,15 @@
+[package]
+name = "stratum-admin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stratum-format = { path = "../stratum-format" }
+stratum-table = { path = "../stratum-table" }
+
+[dev-dependencies]
+stratum-engine = { path = "../stratum-engine" }
+
+[lints]
+workspace = true
