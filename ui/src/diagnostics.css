@@ -1,0 +1,153 @@
+.diagnostics-view {
+  --docket-ink: var(--ink, #292d3d);
+  --docket-muted: var(--ink-muted, #535a70);
+  --docket-surface: var(--surface, #fff);
+  --docket-soft: var(--surface-soft, #f0eff6);
+  --docket-rule: var(--border-soft, #85899c);
+  --docket-action: var(--action, #535f83);
+  color: var(--docket-ink);
+  display: grid;
+  gap: var(--section-gap, 24px);
+  min-width: 0;
+}
+.diagnostics-view .docket-provenance {
+  align-items: center;
+  background: var(--docket-soft);
+  border: 1px solid var(--docket-rule);
+  border-radius: var(--radius-panel, 10px);
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 74px;
+  padding: 14px 18px;
+}
+.diagnostics-view .docket-provenance strong { display: block; font-size: 14px; line-height: 1.4; }
+.diagnostics-view .docket-provenance p { color: var(--docket-muted); font-size: 13px; line-height: 1.5; margin: 3px 0 0; max-width: 76ch; }
+.diagnostics-view .docket-boundary { border: 1px solid var(--docket-rule); border-radius: 4px; color: var(--docket-ink); font-size: 12px; font-weight: 650; line-height: 1.35; padding: 6px 9px; text-align: center; }
+.diagnostics-view .scope-note { margin: 0; }
+.diagnostics-view .panel { min-width: 0; }
+.diagnostics-view .panel h2 { font-size: 19px; }
+.diagnostics-view button, .diagnostics-view a { scroll-margin-block: 12px; }
+.diagnostics-view button:focus-visible, .diagnostics-view a:focus-visible { outline-offset: 3px; }
+
+.walkthrough-view .journey-grid { align-items: start; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .75fr); }
+.docket-journey { list-style: none; margin: 0; overflow: clip; padding: 0; }
+.docket-journey .journey-step { grid-template-columns: 42px minmax(0, 1fr); }
+.docket-journey .journey-step h3 { line-height: 1.4; margin-top: 0; }
+.step-title-number { color: var(--docket-muted); font-size: 12px; font-weight: 650; margin-right: 3px; }
+.docket-journey .step-result { border: 1px solid var(--docket-rule); border-radius: 4px; line-height: 1.55; margin: 12px 0 0; padding: 9px 11px; overflow-wrap: anywhere; }
+.walkthrough-reference { display: grid; gap: var(--section-gap, 24px); min-width: 0; }
+.walkthrough-reference .panel-heading { align-items: flex-start; }
+.walkthrough-reference .seed-panel > .muted { line-height: 1.6; }
+.walkthrough-reference .seed-list { margin-bottom: 14px; }
+.walkthrough-reference .seed-list li { gap: 10px; min-width: 0; }
+.walkthrough-reference .seed-list code { overflow-wrap: anywhere; }
+.walkthrough-reference .seed-list span { text-align: right; }
+.walkthrough-reference .read-demo pre { font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
+.walkthrough-view .recovery { margin-top: 0; }
+
+.storage-view .storage-controls { align-items: start; }
+.storage-view .storage-controls > div:first-child { max-width: 72ch; }
+.storage-view .storage-controls p, .storage-view .detail-panel p { line-height: 1.65; }
+.storage-view .maintenance-result { align-self: stretch; }
+.storage-view .admission-panel { margin: 0; }
+.storage-view .admission-panel > p { max-width: 82ch; }
+.storage-view .docket-inventory .panel-heading { align-items: center; }
+.storage-view .docket-inventory table { min-width: 520px; }
+.storage-view .docket-inventory td:first-child code { font-size: 12px; }
+.storage-view .table-caption { line-height: 1.55; }
+
+.activity-view .docket-events .panel-heading, .activity-view .docket-requests .panel-heading { align-items: center; }
+.activity-view .event-list { margin: 0; }
+.activity-view .event-list li { grid-template-columns: 12px minmax(0, 1fr); padding: 15px 0; }
+.activity-view .event-list p { line-height: 1.55; margin: 5px 0; overflow-wrap: anywhere; }
+.activity-view .event-list small { font-variant-numeric: tabular-nums; }
+.activity-view .docket-requests { min-width: 0; }
+.activity-view .docket-requests table { min-width: 650px; }
+
+.internals-view .docket-flow > p { line-height: 1.65; max-width: 76ch; }
+.internals-view .flow-nodes { align-items: stretch; display: grid; gap: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 22px 0 0; }
+.internals-view .flow-nodes button { align-content: start; background: transparent; border: 1px solid var(--docket-rule); border-radius: 0; color: var(--docket-ink); display: grid; gap: 9px; justify-items: start; min-height: 78px; padding: 12px; text-align: left; }
+.internals-view .flow-nodes button + button { border-left: 0; }
+.internals-view .flow-nodes button:first-child { border-radius: 5px 0 0 5px; }
+.internals-view .flow-nodes button:last-child { border-radius: 0 5px 5px 0; }
+.internals-view .flow-nodes button[aria-pressed="true"] { background: var(--docket-soft); box-shadow: inset 0 -3px var(--docket-action); font-weight: 650; }
+.internals-view .flow-nodes button span { color: var(--docket-muted); font-size: 11px; }
+.internals-view .flow-nodes button:active { transform: none; }
+.internals-view .flow-detail { margin-top: 18px; }
+.internals-view .flow-detail p { line-height: 1.65; max-width: 78ch; }
+.internals-view .flow-detail .badge { white-space: normal; }
+.internals-grid { align-items: start; }
+.internals-grid .detail-panel dl { margin-bottom: 14px; }
+.internals-view .command-example { max-width: 100%; overflow-x: auto; }
+
+.replication-view .replication-intro { align-items: flex-start; background: var(--docket-surface); }
+.replication-view .replication-intro h2 { margin-top: 5px; }
+.replication-view .replication-intro p { color: var(--docket-muted); font-size: 14px; line-height: 1.6; margin-bottom: 0; max-width: 76ch; }
+.replication-view .replication-status { align-items: flex-start; background: var(--docket-surface); border: 1px solid var(--docket-rule); border-radius: var(--radius-panel, 10px); color: var(--docket-muted); display: grid; gap: 3px; line-height: 1.5; min-height: 0; padding: 12px 15px; }
+.replication-view .replication-status strong { color: var(--docket-ink); font-size: 13px; }
+.replication-view .replication-boundary { border: 1px solid var(--docket-rule); padding: 12px 14px; }
+.replication-view .replication-empty { background: var(--docket-surface); border: 1px solid var(--docket-rule); border-radius: var(--radius-panel, 10px); color: var(--docket-muted); line-height: 1.55; padding: 15px 18px; }
+.replication-view .peer-grid { align-items: stretch; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.replication-view .peer-card { min-height: 0; overflow: hidden; }
+.replication-view .peer-card .panel-heading { align-items: flex-start; padding-bottom: 10px; }
+.replication-view .peer-card .panel-heading h2 { font-size: 18px; margin: 2px 0 0; }
+.replication-view .peer-role { background: var(--docket-soft); color: var(--docket-ink); }
+.replication-view .peer-address { font-size: 12px; line-height: 1.5; padding-bottom: 12px; }
+.replication-view .peer-observation { padding: 0 var(--panel-pad, 24px) 15px; }
+.replication-view .peer-observation dl > div { align-items: baseline; gap: 8px; grid-template-columns: minmax(0, 1fr) auto; padding: 9px 0; }
+.replication-view .peer-observation dd { font-variant-numeric: tabular-nums; max-width: none; text-align: right; }
+.replication-view .peer-unavailable-badge { background: var(--warning-ground, #fff0e1); color: var(--warning-ink, #7b3f18); }
+.replication-view .peer-unavailable { background: var(--docket-surface); }
+.replication-view .peer-unavailable .peer-error { color: var(--warning-ink, #7b3f18); padding: 20px var(--panel-pad, 24px); }
+.replication-view .peer-error h3 { margin: 8px 0; }
+.replication-view .peer-error p { font-size: 13px; line-height: 1.6; }
+.replication-view .peer-snapshot-note { line-height: 1.6; margin: 0; }
+.replication-view .detail-panel p { line-height: 1.65; }
+
+@media (max-width: 900px) {
+  .walkthrough-view .journey-grid { grid-template-columns: minmax(0, 1.25fr) minmax(245px, .85fr); }
+  .internals-view .flow-nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .internals-view .flow-nodes button:nth-child(4) { border-left: 1px solid var(--docket-rule); }
+  .internals-view .flow-nodes button:nth-child(n + 4) { border-top: 0; }
+  .replication-view .peer-grid { grid-template-columns: 1fr; }
+  .replication-view .peer-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
+}
+@media (max-width: 600px) {
+  .diagnostics-view { gap: 16px; }
+  .diagnostics-view .docket-provenance { align-items: start; gap: 9px 12px; grid-template-columns: minmax(0, 1fr); padding: 13px; }
+  .diagnostics-view .docket-provenance strong { font-size: 14px; }
+  .diagnostics-view .docket-provenance p { font-size: 13px; }
+  .diagnostics-view .docket-boundary { grid-column: 1; justify-self: start; }
+  .walkthrough-view .journey-grid { grid-template-columns: minmax(0, 1fr); }
+  .docket-journey .journey-step { gap: 10px; grid-template-columns: 34px minmax(0, 1fr); padding: 17px 15px; }
+  .docket-journey .step-number { height: 30px; width: 30px; }
+  .docket-journey .actions { align-items: stretch; }
+  .docket-journey .actions button { min-height: 42px; }
+  .walkthrough-reference { gap: 16px; }
+  .storage-view .storage-controls { gap: 14px; }
+  .storage-view .docket-inventory .panel-heading { align-items: flex-start; }
+  .activity-view .panel-heading { align-items: flex-start !important; }
+  .internals-view .flow-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .internals-view .flow-nodes button { min-height: 72px; }
+  .internals-view .flow-nodes button + button { border-left: 1px solid var(--docket-rule); }
+  .internals-view .flow-nodes button:nth-child(odd) { border-left: 1px solid var(--docket-rule); }
+  .internals-view .flow-nodes button:nth-child(even) { border-left: 0; }
+  .internals-view .flow-nodes button:nth-child(n + 3) { border-top: 0; }
+  .internals-view .flow-nodes button:first-child { border-radius: 5px 0 0 0; }
+  .internals-view .flow-nodes button:nth-child(2) { border-radius: 0 5px 0 0; }
+  .internals-view .flow-nodes button:last-child { border-radius: 0 0 5px 0; }
+  .internals-view .flow-detail { margin-top: 15px; }
+  .internals-view .storage-grid { grid-template-columns: minmax(0, 1fr); }
+  .replication-view .replication-intro { padding: 18px; }
+  .replication-view .replication-intro p { font-size: 14px; }
+  .replication-view .peer-grid { gap: 14px; }
+  .replication-view .peer-card dl { grid-template-columns: minmax(0, 1fr); }
+  .replication-view .replication-status { overflow-wrap: anywhere; }
+}
+
+[data-theme="dark"] .diagnostics-view .docket-provenance { background: var(--surface-soft, #203630); }
+[data-theme="dark"] .diagnostics-view .docket-boundary { color: var(--ink, #e8efea); }
+[data-theme="dark"] .internals-view .flow-nodes button { color: var(--ink, #e8efea); }
+[data-theme="dark"] .replication-view .peer-unavailable-badge { background: var(--warning-ground, #3c2c20); color: var(--warning-ink, #f1c18d); }
+[data-theme="dark"] .replication-view .peer-unavailable { background: var(--surface, #172925); }

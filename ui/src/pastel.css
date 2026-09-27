@@ -1,0 +1,181 @@
+/* Semantic color palette tokens. Keep base layout rules in style.css;
+   these role-based surfaces are shared by live and synthetic routes. */
+:root {
+  color: var(--ink);
+  background: var(--ground);
+  accent-color: var(--action);
+  --line: #E1E2EA;
+  --line-strong: #BEC2D2;
+  --tint: #E9EAF5;
+  --tint-ink: #465477;
+  --nav-hover: #41465D;
+  --nav-selected: #DDE1F0;
+  --nav-selected-ink: #303A58;
+  --hover: #F7F7FB;
+}
+:root[data-theme=dark] {
+  color: var(--ink);
+  background: var(--ground);
+  --line: #424659;
+  --line-strong: #858AA6;
+  --tint: #3A3E57;
+  --tint-ink: #D3DAF4;
+  --nav-hover: #2C3045;
+  --nav-selected: #434B68;
+  --nav-selected-ink: #EEF0FF;
+  --hover: #2E3145;
+}
+::selection { background: #D8DAED; color: #292D3D; }
+[data-theme=dark] ::selection { background: #535A80; color: #fff; }
+body, .workspace-main { background: var(--ground); color: var(--ink); }
+.rail { background: var(--shell); color: var(--shell-ink); }
+.brand-mark, .brand-dot { color: #BCC7E7; }
+.workspace, .rail-footer { border-color: #555B72; }
+.workspace-icon { background: #454B65; color: #E7EAF5; }
+.workspace small, .rail-note p, .rail-footer, .nav-label, .tiny-tag { color: #C4C9DA; }
+.local-dot, .workspace .local-dot { background: #A8C7C4; }
+.rail-note h3, .brand { color: #F4F4FA; }
+.strata i { border-color: #7882A2; }
+nav button { color: #D0D4E1; }
+nav button[aria-current=page], nav button[aria-current=page]:hover { background: var(--nav-selected); color: var(--nav-selected-ink); box-shadow: none; }
+nav button[aria-current=page]::before { background: #B2C0E3; }
+@media (hover: hover) and (pointer: fine) { nav button:not([aria-current=page]):hover { background: var(--nav-hover); color: #fff; } }
+.topbar { background: var(--surface); border-color: var(--line); color: var(--ink-muted); box-shadow: none; }
+.topbar strong { color: var(--ink); }
+.slash { color: var(--ink-muted); }
+.local-label { color: var(--ink-muted); border-color: var(--line); }
+.eyebrow, .page-heading p, .scope-note, .scope-note strong, .muted, .footnote, .page-footer, .sync-status { color: var(--ink-muted); }
+.primary { background: var(--action); color: #fff; border-color: var(--action); box-shadow: none; }
+.secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: none; }
+.badge, .pill { background: var(--tint); color: var(--tint-ink); border: 1px solid var(--line); }
+.panel, .metric, .history-chart { background: var(--surface); border-color: var(--line); box-shadow: none; }
+.metric>span, .metric small, .empty, .empty p, .facts p, .facts strong, .detail-panel p, .detail-panel dt,
+.storage-controls p, .flow-panel>p, .flow-detail p, .table-caption, .event-list p, .event-list small,
+.seed-list span, .learning-note p, .journey-step p, .replication-intro p, .replication-setup p,
+.peer-address, .replication-status { color: var(--ink-muted); }
+.empty h3 { color: var(--ink); }
+.empty>span, .facts>div>span, .step-number { color: var(--tint-ink); border-color: var(--line-strong); }
+.facts>div>span, .step-number, .step-result, .maintenance-result, .admission-history, .command-example { background: var(--surface-soft); }
+.step-number { box-shadow: none; }
+.step-result, .command-example { color: var(--ink); border-color: var(--line); }
+.journey-step, .seed-list li, .detail-panel dl>div, .event-list li, .flow-detail,
+.demo-vitals, .demo-catalog, .demo-lifecycle, .demo-peer-controls, .demo-explain, .demo-explain dl>div { border-color: var(--line); }
+th, td { border-color: var(--line); }
+th { background: var(--hover); color: var(--ink-muted); }
+[data-theme=dark] th { background: var(--hover); color: var(--ink-muted); }
+[data-theme=dark] th, [data-theme=dark] td { border-color: var(--line); }
+input, textarea, select, .field-heading select, .theme-control select, .mode-control select,
+.demo-toolbar select, .chart-heading select { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+input:focus, textarea:focus { background: var(--surface); border-color: var(--action); box-shadow: 0 0 0 3px #B8B8D955; }
+input:disabled, textarea:disabled { background: var(--surface-soft); }
+.result-label, .chart-scrubber, .history-chart>small, .chart-reading { color: var(--ink-muted); }
+.result pre { background: var(--hover); color: var(--ink); border-color: var(--line); }
+.theme-control, .mode-control, .theme-control:focus-within label { color: var(--ink-muted); }
+.connection { background: var(--success-ground); color: var(--success-ink); border-color: #C8E1DB; }
+.connection i, .sync-light, .sync-light.is-working, .event-dot, .notice strong::before { background: #6E9A91; }
+.connection.offline, .connection.unready { background: var(--warning-ground); color: var(--warning-ink); border-color: #E8CFB6; }
+.connection.offline i, .connection.unready i, .sync-light.is-unavailable { background: var(--warning-ink); }
+.notice { background: var(--success-ground); color: var(--success-ink); border-color: #C8E1DB; box-shadow: none; }
+.notice.error, .alert { background: var(--warning-ground); color: var(--warning-ink); border-color: #E8CFB6; }
+.notice.error strong::before { background: var(--warning-ink); }
+.notice.error { background: var(--error-ground); color: var(--error-ink); border-color: #E8BFC3; }
+.notice.error strong::before { background: var(--error-ink); }
+.danger-button { background: var(--error-ground); color: var(--error-ink); border-color: #E8BFC3; }
+.synthetic-boundary { background: var(--warning-ground); color: var(--warning-ink); border-color: #E8CFB6; }
+.demo-lab { background: var(--surface-soft); border-color: var(--line); box-shadow: none; }
+.demo-lab-heading p, .demo-toolbar label, .demo-scenario, .demo-vitals>span,
+.demo-catalog>p, .demo-lifecycle>p, .demo-peer-controls>p, .demo-explain>p { color: var(--ink-muted); }
+.demo-clock, .demo-vitals strong, .chart-reading strong, .catalog-key code { color: var(--ink); }
+.catalog-key, .peer-control-grid>div { background: var(--surface); border-color: var(--line); }
+.catalog-key small, .peer-control-grid span { color: var(--ink-muted); }
+.chart-grid { stroke: var(--line-strong); }
+.chart-line { stroke: var(--series-model); }
+.chart-point { fill: var(--series-model); stroke: var(--surface); }
+.capacity-key.offered, .capacity-point.offered { color: var(--series-http); }
+.capacity-key.admitted, .capacity-point.admitted { color: var(--success-ink); }
+.chart-latest { color: var(--action); border-color: var(--line-strong); }
+.chart-scrubber input, .capacity-inspector input, .capacity-pressure meter { accent-color: var(--action); }
+.demo-reset { background: var(--warning-ground); border-color: #E8CFB6; color: var(--warning-ink); }
+.flow-nodes button { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+.flow-nodes button[aria-pressed=true] { background: var(--tint); border-color: var(--action); color: var(--ink); box-shadow: inset 0 -3px var(--action); }
+.replication-intro { background: var(--surface); }
+.event-list { scrollbar-color: var(--line-strong) transparent; }
+.event-dot { box-shadow: none; }
+.skeleton { background: var(--line); }
+.skeleton-row { border-color: var(--line); }
+.capacity-outcome.is-pressure { background: var(--warning-ground); border-color: #E8CFB6; color: var(--warning-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .primary:not(:disabled):hover { background: #454F72; border-color: #454F72; box-shadow: none; transform: none; }
+  .secondary:not(:disabled):hover, .catalog-key:hover, .journey-step:hover, .seed-list li:hover, .event-list li:hover, tbody tr:hover { background: var(--hover); box-shadow: none; }
+  .flow-nodes button:hover:not([aria-pressed=true]) { background: var(--hover); border-color: var(--action); transform: none; }
+}
+[data-theme=dark] .workspace-main { background: var(--ground); }
+[data-theme=dark] .topbar { background: var(--surface); border-color: var(--line); color: var(--ink-muted); }
+[data-theme=dark] .topbar strong, [data-theme=dark] .empty h3,
+[data-theme=dark] .facts strong, [data-theme=dark] .scope-note strong { color: var(--ink); }
+[data-theme=dark] .theme-control, [data-theme=dark] .mode-control,
+[data-theme=dark] .page-heading p, [data-theme=dark] .muted, [data-theme=dark] .metric>span,
+[data-theme=dark] .metric small, [data-theme=dark] .empty, [data-theme=dark] .facts p,
+[data-theme=dark] .scope-note, [data-theme=dark] .editor>small, [data-theme=dark] .footnote,
+[data-theme=dark] .page-footer, [data-theme=dark] .sync-status { color: var(--ink-muted); }
+[data-theme=dark] .panel, [data-theme=dark] .metric { background: var(--surface); border-color: var(--line); }
+[data-theme=dark] .primary { background: var(--action); color: var(--ground); border-color: var(--action); box-shadow: none; }
+[data-theme=dark] .secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: none; }
+[data-theme=dark] .badge, [data-theme=dark] .pill { background: var(--tint); color: var(--tint-ink); border-color: var(--line); }
+[data-theme=dark] .connection { background: var(--success-ground); color: var(--success-ink); border-color: #53746E; }
+[data-theme=dark] .connection i { background: var(--success-ink); }
+[data-theme=dark] .connection.offline, [data-theme=dark] .connection.unready,
+[data-theme=dark] .synthetic-boundary { background: var(--warning-ground); color: var(--warning-ink); border-color: #8A6A51; }
+[data-theme=dark] .notice { background: var(--success-ground); color: var(--success-ink); border-color: #53746E; }
+[data-theme=dark] .notice.error, [data-theme=dark] .alert,
+[data-theme=dark] .demo-reset, [data-theme=dark] .capacity-outcome.is-pressure { background: var(--warning-ground); color: var(--warning-ink); border-color: #8A6A51; }
+[data-theme=dark] .notice.error, [data-theme=dark] .danger-button { background: var(--error-ground); color: var(--error-ink); border-color: #8B5967; }
+[data-theme=dark] .demo-lab { background: var(--surface-soft); border-color: var(--line); }
+[data-theme=dark] .demo-lab-heading p, [data-theme=dark] .demo-toolbar label, [data-theme=dark] .demo-scenario,
+[data-theme=dark] .demo-vitals>span, [data-theme=dark] .demo-catalog>p, [data-theme=dark] .demo-lifecycle>p,
+[data-theme=dark] .demo-peer-controls>p, [data-theme=dark] .demo-explain>p,
+[data-theme=dark] .chart-reading, [data-theme=dark] .chart-scrubber,
+[data-theme=dark] .history-chart>small, [data-theme=dark] .chart-latest,
+[data-theme=dark] .catalog-key small, [data-theme=dark] .peer-control-grid span { color: var(--ink-muted); }
+[data-theme=dark] .demo-vitals strong, [data-theme=dark] .chart-reading strong,
+[data-theme=dark] .catalog-key code { color: var(--ink); }
+[data-theme=dark] .history-chart, [data-theme=dark] .catalog-key,
+[data-theme=dark] .peer-control-grid>div { background: var(--surface); border-color: var(--line); }
+[data-theme=dark] .chart-grid { stroke: var(--line-strong); }
+[data-theme=dark] .chart-line { stroke: var(--series-model); }
+[data-theme=dark] .chart-point { fill: var(--series-model); stroke: var(--surface); }
+[data-theme=dark] .chart-latest { color: var(--action); }
+[data-theme=dark] .chart-scrubber input, [data-theme=dark] .capacity-inspector input,
+[data-theme=dark] .capacity-pressure meter { accent-color: var(--action); }
+[data-theme=dark] input, [data-theme=dark] textarea, [data-theme=dark] select,
+[data-theme=dark] .field-heading select, [data-theme=dark] .theme-control select,
+[data-theme=dark] .mode-control select, [data-theme=dark] .demo-toolbar select,
+[data-theme=dark] .chart-heading select { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+[data-theme=dark] input:focus, [data-theme=dark] textarea:focus { background: var(--surface); border-color: var(--action); box-shadow: 0 0 0 3px #C0C9ED44; }
+[data-theme=dark] .result pre, [data-theme=dark] .command-example { background: var(--ground); border-color: var(--line); color: var(--ink); }
+[data-theme=dark] .step-number, [data-theme=dark] .step-result,
+[data-theme=dark] .maintenance-result, [data-theme=dark] .admission-history { background: var(--surface-soft); border-color: var(--line); color: var(--ink); }
+[data-theme=dark] .journey-step p, [data-theme=dark] .seed-list span,
+[data-theme=dark] .learning-note p, [data-theme=dark] .detail-panel p,
+[data-theme=dark] .storage-controls p, [data-theme=dark] .flow-panel>p,
+[data-theme=dark] .detail-panel dt, [data-theme=dark] .table-caption,
+[data-theme=dark] .event-list p, [data-theme=dark] .event-list small,
+[data-theme=dark] .flow-detail p { color: var(--ink-muted); }
+[data-theme=dark] .journey-step, [data-theme=dark] .seed-list li,
+[data-theme=dark] .detail-panel dl>div, [data-theme=dark] .event-list li,
+[data-theme=dark] .flow-detail { border-color: var(--line); }
+[data-theme=dark] .flow-nodes button { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+[data-theme=dark] .flow-nodes button[aria-pressed=true] { background: var(--tint); color: var(--ink); border-color: var(--action); box-shadow: inset 0 -3px var(--action); }
+[data-theme=dark] .replication-intro { background: var(--surface); }
+[data-theme=dark] .replication-intro p, [data-theme=dark] .replication-status,
+[data-theme=dark] .replication-setup p, [data-theme=dark] .peer-address { color: var(--ink-muted); }
+[data-theme=dark] .sync-light, [data-theme=dark] .event-dot { background: var(--success-ink); box-shadow: none; }
+[data-theme=dark] .skeleton { background: var(--line); }
+[data-theme=dark] .skeleton-row { border-color: var(--line); }
+@media (hover: hover) and (pointer: fine) {
+  [data-theme=dark] .primary:not(:disabled):hover { background: #D0D7F2; border-color: #D0D7F2; box-shadow: none; }
+  [data-theme=dark] .secondary:not(:disabled):hover, [data-theme=dark] .catalog-key:hover,
+  [data-theme=dark] .journey-step:hover, [data-theme=dark] .seed-list li:hover,
+  [data-theme=dark] .event-list li:hover, [data-theme=dark] tbody tr:hover,
+  [data-theme=dark] .flow-nodes button:hover:not([aria-pressed=true]) { background: var(--hover); border-color: var(--line-strong); }
+}

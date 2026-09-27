@@ -1,0 +1,128 @@
+/* UI spacing, typography, and layout refinements. Role colors and data semantics
+   remain defined by the core palette tokens. */
+:root { --rail-width: 240px; --radius-control: 8px; }
+.ui-icon { display: inline-block; flex: 0 0 18px; vertical-align: middle; }
+.rail { width: var(--rail-width); padding: 32px 20px 20px; overflow-y: auto; }
+.workspace-main { margin-left: var(--rail-width); width: calc(100% - var(--rail-width)); }
+.brand { font-family: inherit; font-weight: 600; letter-spacing: -.02em; }
+.workspace { margin: 32px 0 24px; padding: 12px; gap: 8px; font-size: 14px; }
+.workspace-icon { width: 28px; height: 28px; }
+.workspace small { font-size: 12px; line-height: 1.5; }
+.nav-label { margin: 0 12px 8px; font-size: 12px; letter-spacing: 0; font-weight: 400; }
+nav { gap: 4px; }
+nav button { min-height: 40px; padding: 8px 12px; gap: 8px; font-size: 14px; border-radius: var(--radius-control); }
+.nav-icon { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rail-note { margin: auto 4px 32px; padding-top: 40px; }
+.rail-note h3 { font-family: inherit; font-size: 20px; font-weight: 500; letter-spacing: 0; margin: 16px 0 8px; }
+.rail-note p { font-size: 13px; max-width: 20ch; }
+.rail-footer { padding-top: 16px; font-size: 12px; letter-spacing: 0; gap: 8px; }
+.topbar { height: auto; min-height: 64px; padding-block: 12px; font-size: 14px; flex-wrap: wrap; }
+.topbar-controls { flex-wrap: wrap; }
+.theme-control, .mode-control, .connection { font-size: 12px; gap: 8px; }
+.theme-control label { display: inline-flex; align-items: center; gap: 8px; }
+.theme-control select, .mode-control select, .field-heading select { font-size: 13px; min-height: 36px; padding: 8px; }
+.page-heading h1 { font-family: inherit; font-weight: 500; letter-spacing: 0; font-size: clamp(28px, 2.6vw, 36px); margin: 8px 0; }
+.page-heading p { font-size: 14px; max-width: 75ch; }
+.panel h2 { font-family: inherit; font-weight: 500; letter-spacing: 0; font-size: 20px; margin: 0; line-height: 1.4; }
+.source-caption { display: block; margin-top: 4px; color: var(--ink-muted); font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.5; }
+.metric strong { font-family: inherit; font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.metric > span, .metric small, .sync-status, .page-footer { font-size: 12px; letter-spacing: 0; }
+.primary, .secondary, .danger-button { border-radius: var(--radius-control); padding: 8px 16px; font-size: 14px; font-weight: 500; }
+.badge, .pill { font-size: 12px; font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+.synthetic-boundary strong { font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.synthetic-boundary, .notice, .alert, .scope-note { font-size: 14px; line-height: 1.6; }
+.empty { padding: 32px 24px; }
+.empty > span { margin-bottom: 16px; }
+.empty h3, .facts strong { font-size: 15px; font-weight: 500; }
+.empty p, .facts p { font-size: 14px; line-height: 1.6; }
+.facts > div { gap: 12px; margin-top: 20px; }
+.facts > div > span { width: 28px; height: 28px; font-size: 12px; }
+table { font-size: 14px; font-variant-numeric: tabular-nums; }
+th { font-size: 12px; }
+th:not(:first-child), td:not(:first-child) { text-align: right; }
+input, textarea { font-size: 14px; border-radius: var(--radius-control); caret-color: var(--action); }
+.editor > small, .footnote, .table-caption { font-size: 13px; line-height: 1.6; }
+.editor > small, .topbar .slash { color: var(--ink-muted); }
+.result-label { padding: 16px 24px 8px; font-size: 12px; letter-spacing: 0; }
+.result pre { font-size: 14px; padding: 12px; }
+.result > .muted { font-size: 13px; }
+.field-heading { gap: 16px; }
+.field-heading label { font-size: 14px; font-weight: 500; }
+.delete-confirm { font-size: 14px; line-height: 1.6; }
+.table-scroll, .result pre, .command-example { overscroll-behavior-inline: contain; scrollbar-color: var(--line-strong) var(--surface); }
+a { text-underline-offset: 3px; }
+.diagnostics-view .docket-provenance { gap: 16px; padding: 16px; min-height: 72px; }
+.diagnostics-view .docket-boundary { padding: 8px 12px; font-weight: 500; }
+.diagnostics-view .docket-provenance p { margin-top: 4px; }
+.docket-journey .journey-step { padding: 24px; gap: 16px; }
+.docket-journey .journey-step h3, .detail-panel h3 { font-family: inherit; font-size: 18px; font-weight: 500; letter-spacing: 0; }
+.journey-step p, .detail-panel p, .storage-controls p, .learning-note p { font-size: 14px; line-height: 1.6; }
+.step-title-number { font-weight: 500; margin-right: 4px; }
+.docket-journey .step-result { padding: 12px; border-radius: var(--radius-control); }
+.detail-panel dl { font-size: 14px; font-variant-numeric: tabular-nums; }
+.detail-panel dl > div { gap: 16px; padding: 12px 0; }
+.detail-panel dt { min-width: 0; overflow-wrap: anywhere; }
+.detail-panel dd { text-align: right; overflow-wrap: anywhere; }
+.walkthrough-reference .seed-list { margin-bottom: 16px; }
+.walkthrough-reference .seed-list li { gap: 12px; padding-block: 12px; font-size: 13px; }
+.activity-view .event-list li { padding: 16px 0; }
+.activity-view .event-list p { margin: 4px 0; font-size: 14px; }
+.activity-view .event-list strong { font-weight: 500; }
+.activity-view .event-list small { font-size: 12px; }
+.internals-view .flow-nodes { margin-top: 24px; }
+.internals-view .flow-nodes button { gap: 8px; padding: 12px; font-size: 14px; min-height: 88px; }
+.internals-view .flow-nodes button span { font-size: 12px; }
+.internals-view .flow-nodes button[aria-pressed="true"] { font-weight: 500; }
+.internals-view .flow-detail { margin-top: 24px; }
+.replication-view .replication-status, .replication-view .replication-empty { padding: 16px; gap: 4px; }
+.replication-view .peer-grid { gap: 16px; }
+.replication-view .peer-card .panel-heading { padding-bottom: 12px; }
+.replication-view .peer-observation { padding-bottom: 16px; }
+.replication-view .peer-observation dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; font-size: 14px; gap: 16px; align-items: baseline; }
+.replication-view .peer-observation dl { margin: 0; }
+.demo-lab h2, .live-shop-heading h2 { font-family: inherit; font-size: 22px; font-weight: 500; letter-spacing: 0; }
+.demo-lab-heading p, .demo-scenario, .demo-catalog > p, .demo-lifecycle > p, .demo-peer-controls > p, .demo-explain > p { font-size: 14px; line-height: 1.6; }
+.demo-toolbar label, .demo-toolbar select, .demo-clock small { font-size: 12px; }
+.demo-clock { font-weight: 500; }
+.demo-vitals > span, .catalog-key small, .peer-control-grid span { font-size: 12px; }
+.demo-vitals strong { font-weight: 500; }
+.catalog-key code { font-size: 13px; }
+.capacity-lab > p, .capacity-settings > p, .capacity-ledger p, .capacity-replicas p, .capacity-timeline p { font-size: 14px; line-height: 1.6; }
+.capacity-heading h3 { font-size: 20px; font-weight: 500; letter-spacing: 0; }
+.capacity-stats span, .capacity-stats small, .capacity-pressure label, .capacity-pressure small, .capacity-fields label, .capacity-fields select, .capacity-ledger dl, .capacity-inspector { font-size: 12px; }
+.capacity-stats strong { font-size: 24px; font-weight: 500; }
+.capacity-presets button, .peer-control-grid button { font-size: 13px; padding: 8px 12px; }
+.capacity-fields select { min-height: 44px; border-radius: var(--radius-control); }
+.capacity-settings summary { font-size: 14px; font-weight: 500; }
+.capacity-chart-legend { font-size: 12px; font-weight: 400; }
+.capacity-chart-legend span { gap: 8px; }
+.chart-latest { border: 1px solid var(--line-strong); border-radius: var(--radius-control); padding: 8px 12px; min-height: 36px; }
+.evidence-chart .chart-heading h3 { font-size: 16px; font-weight: 500; }
+.chart-series-label { font-size: 12px; }
+.chart-series-label select { padding: 8px; }
+.evidence-chart > small { font-size: 12px; }
+@media (max-width: 1150px) { :root { --rail-width: 208px; } }
+@media (max-width: 800px) {
+  .rail { width: 100%; padding: 16px; overflow: visible; gap: 16px; }
+  .workspace-main { width: 100%; margin-left: 0; }
+  nav { gap: 4px; }
+  nav button { min-height: 44px; padding: 8px 12px; }
+}
+@media (max-width: 570px) {
+  .topbar-controls { gap: 8px 12px; }
+  .page-heading { flex-wrap: wrap; }
+  .page-heading > div { flex: 1 1 240px; }
+  .page-heading > .secondary { margin-top: 0; min-height: 44px; padding: 8px 16px; }
+  .page-heading p { font-size: 14px; }
+  .mode-control, .theme-control, .local-label { font-size: 12px; }
+  .mode-control select, .theme-control select { font-size: 13px; min-height: 44px; }
+  .primary, .secondary, .danger-button { min-height: 44px; }
+  .synthetic-boundary { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .docket-journey .journey-step { padding: 20px 16px; gap: 12px; }
+  .docket-journey .actions button { min-height: 44px; }
+  .diagnostics-view .docket-provenance { padding: 16px; gap: 12px; }
+  .demo-lab-heading { flex-wrap: wrap; }
+  .demo-lab-heading p, .demo-scenario { font-size: 14px; }
+  .demo-toolbar > button, .capacity-presets button, .chart-latest { min-height: 44px; font-size: 13px; }
+  .capacity-stats strong { font-size: 22px; }
+}
