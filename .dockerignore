@@ -1,0 +1,19 @@
+# Allow only build inputs; exclude private databases and local scratch files.
+**
+!Dockerfile
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!LICENSE
+!crates/
+!crates/**
+!ui/
+!ui/**
+!tools/
+!tools/container.py
+ui/node_modules
+ui/dist
+ui/test-results
+**/.DS_Store
+**/target
+**/__pycache__

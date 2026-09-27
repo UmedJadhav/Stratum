@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/stratum-lab", "crates/stratum-storage", "crates/stratum-format", "crates/stratum-wal", "crates/stratum-bloom", "crates/stratum-table", "crates/stratum-compaction", "crates/stratum-mmap", "crates/stratum-engine", "crates/stratum-direct-wal", "crates/stratum-skiplist", "crates/stratum-queue", "crates/stratum-ebr", "crates/stratum-background", "crates/stratum-admission", "crates/stratum-protocol", "crates/stratum-uring", "crates/stratum-shard", "crates/stratum-net", "crates/stratum-load", "crates/stratum-admin", "crates/stratum-replica", "crates/stratum-consensus", "crates/stratum-replicated", "crates/stratum-demo"]
+members = ["crates/stratum-lab", "crates/stratum-storage", "crates/stratum-format", "crates/stratum-queue", "crates/stratum-wal", "crates/stratum-table", "crates/stratum-ebr", "crates/stratum-engine", "crates/stratum-bloom", "crates/stratum-skiplist", "crates/stratum-compaction", "crates/stratum-direct-wal", "crates/stratum-mmap", "crates/stratum-background", "crates/stratum-protocol", "crates/stratum-net", "crates/stratum-uring", "crates/stratum-shard", "crates/stratum-load", "crates/stratum-admission", "crates/stratum-demo", "crates/stratum-admin", "crates/stratum-replica", "crates/stratum-consensus", "crates/stratum-replicated"]
 resolver = "3"
 
 [workspace.package]

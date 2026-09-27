@@ -1,0 +1,40 @@
+services:
+  demo:
+    build:
+      context: .
+      target: demo
+    init: true
+    ports:
+      - "127.0.0.1:${STRATUM_HTTP_PORT:-5173}:8080"
+    environment:
+      STRATUM_HTTP_PORT: ${STRATUM_HTTP_PORT:-5173}
+    volumes:
+      - stratum-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 45s
+    healthcheck:
+      test: [CMD, python3, /opt/stratum/container.py, --healthcheck]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
+  dev:
+    profiles: [dev]
+    build:
+      context: .
+      target: dev
+    init: true
+    working_dir: /workspace
+    volumes:
+      - .:/workspace:ro
+      - stratum-target:/workspace/target
+      - stratum-scratch:/workspace/scratch
+    network_mode: none
+volumes:
+  stratum-data:
+  stratum-target:
+  stratum-scratch:
