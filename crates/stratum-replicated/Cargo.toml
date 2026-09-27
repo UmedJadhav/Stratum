@@ -1,0 +1,16 @@
+[package]
+name = "stratum-replicated"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+stratum-consensus = { path = "../stratum-consensus" }
+stratum-engine = { path = "../stratum-engine" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"
