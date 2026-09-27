@@ -1,0 +1,17 @@
+[package]
+name = "stratum-demo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stratum-replicated = { path = "../stratum-replicated" }
+stratum-consensus = { path = "../stratum-consensus" }
+stratum-admission = { path = "../stratum-admission" }
+stratum-background = { path = "../stratum-background" }
+stratum-engine = { path = "../stratum-engine" }
+stratum-wal = { path = "../stratum-wal" }
+stratum-protocol = { path = "../stratum-protocol" }
+
+[lints]
+workspace = true
