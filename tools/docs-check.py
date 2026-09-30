@@ -5,7 +5,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ['README.md', 'docs/operations/docker.md',
+NAMES = ['README.md', 'ARCHITECTURE.md', 'docs/operations/docker.md',
          'docs/operations/backup-restore.md', 'docs/operations/troubleshooting.md']
 errors = []
 for name in NAMES:

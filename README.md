@@ -1,99 +1,180 @@
 # Stratum
 
-An MIT-licensed Rust LSM storage engine built from first principles, paired with a durable local key-value HTTP service and a React diagnostic companion.
+**A first-principles Rust LSM storage engine with zero third-party runtime dependencies, explicit durability contracts, and a live diagnostic companion.**
 
-Follow a key from memory through checked bytes, WAL sync, immutable tables, catalog publication, compaction and recovery. Separate laboratories explore concurrency, Linux I/O and replication. The default demo runs the actual buffered storage engine, not a mock database.
+[Architecture](ARCHITECTURE.md) · [Docker Operations](docs/operations/docker.md) · [Backup & Restore](docs/operations/backup-restore.md) · [Troubleshooting](docs/operations/troubleshooting.md) · [License](LICENSE)
 
-**Status: learning project / local proof of concept, version 0.1.0.** Not a production-qualified database, managed service or CNCF-affiliated project. APIs and formats are experimental; do not store irreplaceable data.
+---
 
-[Docker operations](docs/operations/docker.md) · [Backup & restore](docs/operations/backup-restore.md) · [Troubleshooting](docs/operations/troubleshooting.md) · [License](LICENSE)
+> **Status:** Experimental / systems engineering proof of concept (`v0.1.0`). APIs and on-disk formats are subject to change; do not store irreplaceable data.
 
-## Why Stratum?
+## Problem Statement & Why Stratum Exists
 
-- Run acknowledged writes and recover exact bytes after restarting.
-- Inspect actual sequences, table inventory, maintenance outcomes and bounded observations in a seven-view companion.
-- Verify invariants using simple implementations, deterministic independent oracles, and minimized failure tests.
-- Study advanced components without assuming they are integrated into every request path. Rust runtime dependencies are std/core/alloc and owned workspace crates only; frontend and verification dependencies have separate boundaries.
+Production storage engines routinely hide their hardest invariants behind layers of caching, background threads, and framework abstractions. When something fails—a partial WAL write during a crash, a tombstone dropped too early during compaction, a split sequence authority between memory and disk, silent bit corruption treated as a missing key, or a lost network acknowledgment—the exact boundary that broke is difficult to isolate, reproduce, or prove.
 
-## Quickstart with Docker
+Stratum was built from scratch in Rust to make every storage-engine boundary **explicit, bounded, and verifiable**:
 
-Install Docker Engine or Docker Desktop with Compose v2 and start its daemon. Open a terminal in your checkout. No host Rust, Node, pnpm, cloud account or credentials are required. Obtain the checkout from the repository URL where you found this README; no public upstream URL or prebuilt image registry is assumed.
+- **Zero third-party Rust runtime dependencies:** Every production crate depends strictly on `std`/`core`/`alloc` and internal workspace crates. Every byte on disk, checksum, frame header, lock, and state transition is owned in-tree.
+- **Honest durability and failure semantics:** A write is acknowledged only after WAL append, `sync_all`, and memory publication complete in order. A write failure poisons the writer until explicit recovery; a lost response is treated as indeterminate (never blindly retried); corruption is always fatal and never reported as absence.
+- **Strict memory and `unsafe` discipline:** The workspace enforces `#![forbid(unsafe_code)]` by default. Hardware- and OS-specific optimizations (AVX2 Bloom probing, `mmap`, `O_DIRECT` WAL, `epoll`, `io_uring`, lock-free queues, skiplist, and epoch-based reclamation) live in narrowly audited, opt-in crates with independent scalar/blocking oracles and Loom concurrency harnesses.
+- **Inspectable end-to-end:** The default HTTP service (`stratum-demo`) and React companion (`ui/`) run against the real buffered LSM engine—not a mock—so you can trace keys from active memory through WAL sync, SSTable flush, catalog publication, compaction, restart recovery, and offline backup.
+
+## High-Level Overview
+
+```mermaid
+flowchart LR
+    subgraph Clients
+        UI[React Companion UI] -->|HTTP /v1| Proxy[Gateway / Vite Proxy]
+        CLI[curl / HTTP Client] -->|HTTP /v1| Proxy
+    end
+
+    subgraph Service["Single-Node Durable Service"]
+        Proxy --> Demo[stratum-demo<br/>Serialized HTTP Owner]
+        Demo --> Adm[stratum-admission<br/>Logical Reservations]
+        Demo --> BG[stratum-background<br/>Foreground Coordinator]
+        BG -->|1. Append & fsync| WAL[stratum-wal<br/>Buffered WAL]
+        BG -->|2. Publish| Mem[stratum-storage<br/>Active + Frozen Memtables]
+        BG -->|3. Enqueue jobs| Q[stratum-queue<br/>Bounded MPMC]
+        Q --> Workers[Maintenance Workers]
+        Workers -->|Flush / Merge| Comp[stratum-compaction<br/>Streaming K-Way Merge]
+        Comp --> SST[stratum-table + stratum-bloom<br/>Immutable SSTables]
+        Workers -->|4. Install version| Cat[stratum-engine<br/>Catalog Authority & OWNER Lock]
+    end
+
+    subgraph Offline["Offline Operations"]
+        Admin[stratum-admin] -.->|Exclusive OWNER Lock| Cat
+    end
+
+    subgraph Replicated["Separate Replication Stack"]
+        Raft[stratum-consensus<br/>Deterministic 3-Node Raft] --> Rep[stratum-replicated<br/>Durable Raft -> LSM Applier]
+        Demo -.->|Read-only /v1/replication| Rep
+    end
+```
+
+For a deep dive into write/read paths, on-disk formats, catalog authority, unsafe boundaries, and how all 25 crates fit together, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Quickstart
+
+### Option 1: Docker Compose (Recommended)
+
+Requires Docker Engine or Docker Desktop with Compose v2. No host Rust, Node, or pnpm installation is needed.
 
 ```sh
 docker compose up --build --wait
 ```
 
-Open **http://127.0.0.1:5173**, select **Live engine**, then **Walkthrough** to explicitly seed eight example keys. A new database starts empty. The same URL proxies the actual API:
+Open **http://127.0.0.1:5173**, select **Live engine**, and use **Walkthrough** to seed example keys. You can also verify durability across a container restart directly over HTTP:
 
 ```sh
+# 1. Check readiness
 curl --fail-with-body http://127.0.0.1:5173/v1/health
-curl --fail-with-body -X PUT -H 'X-Stratum-Demo: 1' --data-binary 'hello durable world' http://127.0.0.1:5173/v1/kv/68656c6c6f
-curl --fail-with-body http://127.0.0.1:5173/v1/kv/68656c6c6f
+
+# 2. Durable PUT (hex key 68656c6c6f = "hello")
+curl --fail-with-body -X PUT -H 'X-Stratum-Demo: 1' \
+  --data-binary 'hello durable world' \
+  http://127.0.0.1:5173/v1/kv/68656c6c6f
+
+# 3. Stop and restart the container, then read the exact bytes back
 docker compose stop
 docker compose up --wait
 curl --fail-with-body http://127.0.0.1:5173/v1/kv/68656c6c6f
 ```
 
-The hex key is UTF-8 `hello`. Successful PUT returns `durable: true` and a sequence. GET returns `value_hex`; compare the exact bytes after reopening. Flush changes placement, not the durability of an earlier acknowledged write.
+Data is persisted in the named `stratum-data` volume under `/data/demo/db`. `docker compose down` preserves it; avoid `down --volumes` if you want to retain state. See [Docker Operations](docs/operations/docker.md) for configuration, ports, and lifecycle details.
 
-Data lives in the project's named `stratum-data` volume under `/data/demo/db`. `docker compose down` retains it. **Do not use `down --volumes` or volume pruning on data you want to keep.** The image runs as UID 10001, publishes only host loopback, and keeps the Rust listener on private container loopback. This is a local demo boundary, not authentication or TLS.
+### Option 2: Run Natively
 
-First build needs internet for images and frontend packages. See [Docker operations](docs/operations/docker.md) for tested scope and limitations.
-
-## Run natively
-
-Install Rust **1.98.0**, Python **3.9+**, Node **26.13.0** (frontend supports 22.12+), and pnpm **11.19.0**:
+**Prerequisites:** Rust `1.98.0` (pinned in [rust-toolchain.toml](rust-toolchain.toml)), Python `3.9+`, Node `22.12+` (`26.13.0` tested), and pnpm `11.19.0`.
 
 ```sh
+# Start the Rust HTTP engine + React diagnostic companion
 python3 tools/dev.py
 ```
 
-Open the printed URL and retain the printed **Data** path. Ctrl-C drains owned processes. Reopen using `python3 tools/dev.py --data-dir /absolute/printed/path`. Use `--mode preview` for built assets.
-
-The native shop showcase runs with `python3 tools/showcase.py` and performs actual independent key updates, not transactions. The synthetic demo mode is an isolated browser model: its latency, throughput and replica state are not engine measurements. Docker serves the companion and single-node engine, not the native shop process or three-peer cluster.
-
-## What works today?
-
-| Workflow | Entry point | Boundary |
-|---|---|---|
-| Durable point PUT / GET / DELETE | HTTP, Explorer | Real buffered WAL and restart recovery |
-| Flush / policy compaction | Walkthrough, Storage, HTTP | Actual tables and catalog publication |
-| State and activity | Overview, Activity, Internals | Bounded observations; diagram is educational |
-| Inspect / backup / restore | Offline `stratum-admin` | Stop writer first; fresh destinations |
-| Admission under pressure | HTTP, admission example | Logical reservations, not RSS or disk-free estimates |
-| Fixed-leader replication | `stratum-replica` | Separate lab, no follower promotion |
-| Elections and quorum commit | `stratum-consensus` | Separate three-member Raft lab |
-| Committed history to real storage | `stratum-replicated` | Separate durable peers; manual elections |
-| Linux I/O, AVX2, queues, EBR, skiplist | Workspace crates | Independent components with targeted test harnesses |
-
-Default HTTP does not support general scans, online backup, transactions, replicated writes, automatic failover, remote deployment, authentication, TLS or per-stage tracing. `/v1/keys` covers only `demo/000`–`demo/007`; `/v1/reset` tombstones only those keys. Seed/reset are sequential and may partially complete.
-
-## Architecture
-
-```text
-Browser / curl
-  -> local gateway (Docker) or Vite proxy (native)
-  -> serialized HTTP Demo owner
-  -> admission + Background coordinator
-  -> foreground: buffered WAL append -> sync -> memory publication -> ACK
-  -> maintenance workers: build table -> foreground catalog publication
-```
-
-Safe default reads are buffered. Direct WAL, mmap, io_uring, multishot receive, sharded transports, concurrent skiplist and EBR are not implicitly enabled. A lost response may hide a committed write: never automatically retry mutations; recover and inspect first.
-
-## Operations and verification
-
-- [Docker operations](docs/operations/docker.md): container build, lifecycle, volumes, and readiness checks.
-- [Backup and restore](docs/operations/backup-restore.md): offline inspection, copy, and restore with `stratum-admin`.
-- [Troubleshooting](docs/operations/troubleshooting.md): common failure modes, diagnostics, and limits.
+The launcher prints the local URL and the database **Data** directory. Press `Ctrl-C` to drain and stop cleanly. To reopen the same database later:
 
 ```sh
-cargo run --locked --offline -p stratum-storage --example storage-lab -- trace
+python3 tools/dev.py --data-dir /absolute/printed/path
+```
+
+Additional native entry points:
+
+```sh
+# Interactive shop workload backed by real independent key updates
+python3 tools/showcase.py
+
+# Three-process Raft cluster applying committed entries to independent Stratum engines
+python3 tools/replicated-demo.py
+
+# Deterministic 10,000-operation storage history oracle (seed 424242)
 cargo run --locked --offline -p stratum-storage --example storage-lab -- history
 ```
 
-The history checks 10,000 operations with seed 424242.
+## Workspace Overview
+
+Stratum is organized as a 25-crate Cargo workspace so each subsystem can be studied, tested, and verified in isolation:
+
+| Layer | Crates | Responsibility |
+|---|---|---|
+| **Core Storage & Formats** | `stratum-format`, `stratum-storage`, `stratum-wal`, `stratum-table`, `stratum-bloom`, `stratum-compaction`, `stratum-engine` | CRC32C record codec, versioned memtable, buffered WAL & recovery, immutable SSTables, split-block Bloom filters, streaming k-way merge, catalog authority |
+| **Background & Admission** | `stratum-background`, `stratum-admission`, `stratum-admin` | Foreground/worker coordinator, logical memory/disk/queue reservations, offline `inspect` / `backup` / `restore` CLI |
+| **Service & Companion** | `stratum-demo`, `ui/` | Serialized HTTP `/v1` adapter and 7-view React diagnostic UI (live engine + isolated synthetic simulator) |
+| **Replication & Consensus** | `stratum-replica`, `stratum-consensus`, `stratum-replicated` | Fixed-leader replication lab, deterministic 3-node Raft, durable Raft-to-LSM application with peer observation |
+| **Networking & Sharding** | `stratum-protocol`, `stratum-net`, `stratum-shard`, `stratum-load` | Versioned TCP frames, blocking/epoll/`io_uring` transports, fixed-shard routing, validating load generator |
+| **Low-Level I/O & Concurrency Labs** | `stratum-direct-wal`, `stratum-mmap`, `stratum-uring`, `stratum-queue`, `stratum-ebr`, `stratum-skiplist`, `stratum-lab` | Aligned `O_DIRECT` group WAL, owner-bound `mmap` reader, Linux `io_uring` single-shot/multishot, bounded MPMC queue, EBR, atomic skiplist, environment probes |
+
+## HTTP API Summary
+
+Mutations require the explicit `X-Stratum-Demo: 1` header and bind strictly to loopback.
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/v1/health` | `GET` | Liveness and readiness state (including latched storage errors) |
+| `/v1/capabilities` | `GET` | Reported backend feature and boundary metadata |
+| `/v1/stats` | `GET` | Sequences, memtable/table inventory, admission reservations, counters |
+| `/v1/events` | `GET` | Bounded ring buffer of recent engine and maintenance events |
+| `/v1/keys` | `GET` | Current state of the eight reserved demo keys (`demo/000`–`demo/007`) |
+| `/v1/kv/{key_hex}` | `GET` / `PUT` / `DELETE` | Exact-byte point lookup, durable put, or durable tombstone |
+| `/v1/seed`, `/v1/reset` | `POST` | Sequentially populate or tombstone the reserved demo keys |
+| `/v1/flush`, `/v1/compact` | `POST` | Trigger explicit memtable flush or policy compaction |
+| `/v1/replication` | `GET` | Read-only status snapshot of configured external `stratum-replicated` peers |
+| `/v1/shutdown` | `POST` | Orderly drain and shutdown of the HTTP owner and background workers |
+
+## Building, Testing & Verification
+
+```sh
+# Format, lint, and run the full Rust workspace test suite (offline)
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked --offline -- -D warnings
+cargo test --workspace --all-targets --locked --offline
+cargo test --workspace --doc --locked --offline
+
+# Frontend API boundary tests and production build
+pnpm --dir ui test:api
+pnpm --dir ui build
+
+# Container gateway smoke test, format compatibility, and documentation links
+python3 tools/container_test.py
+python3 tools/compat-formats.py
+python3 tools/docs-check.py
+```
+
+Separate Loom model-checking workspaces (outside the production dependency graph) verify concurrent data structures:
+
+```sh
+cargo test --locked --manifest-path verification/queue/Cargo.toml -- --test-threads=1
+cargo test --locked --manifest-path verification/ebr/Cargo.toml -- --test-threads=1
+cargo test --locked --manifest-path verification/skiplist/Cargo.toml -- --test-threads=1
+```
+
+## Operations & Scope Boundaries
+
+- [Docker Operations](docs/operations/docker.md): container build, volume retention, and readiness checks.
+- [Backup & Restore](docs/operations/backup-restore.md): offline `stratum-admin` workflows (writer must be stopped first).
+- [Troubleshooting](docs/operations/troubleshooting.md): diagnosing lock conflicts, HTTP 503 backpressure, and uncertain writes.
+
+**Explicit non-goals of the default HTTP service:** range scans, SQL, multi-key transactions, online backup, automatic failover, authentication, TLS, and remote public exposure. Safe default reads and writes use buffered OS I/O; Linux-specific features (`O_DIRECT`, `epoll`, `io_uring`, AVX2) are opt-in and require native Linux qualification.
 
 ## License
 
-[MIT](LICENSE), copyright 2026 Umed Jadhav. Frontend dependencies and external verification crates retain their respective licenses.
+MIT License — Copyright (c) 2026 Umed Jadhav. See [LICENSE](LICENSE). Frontend packages and external Loom verification harnesses retain their respective licenses.
