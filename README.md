@@ -60,22 +60,22 @@ Stratum ships with a live React diagnostic companion (`ui/`) backed directly by 
 ### Engine Overview
 Inspect connection readiness, the active sequence number, logical payload accounting, and on-disk SSTable inventory:
 
-![Stratum Engine Overview](docs/assets/ui-overview.png)
+![Stratum Engine Overview](docs/assets/ui-overview.jpg)
 
 ### Key Explorer
 Perform exact-byte point lookups, writes, and tombstones with both UTF-8 and raw hexadecimal inspection:
 
-![Stratum Key Explorer](docs/assets/ui-explorer.png)
+![Stratum Key Explorer](docs/assets/ui-explorer.jpg)
 
 ### Storage & Maintenance
 Trigger explicit memtable flushes and policy compaction while monitoring logical memory charges and maintenance counters:
 
-![Stratum Storage and Maintenance](docs/assets/ui-storage.png)
+![Stratum Storage and Maintenance](docs/assets/ui-storage.jpg)
 
 ### Storage Internals
 Explore the storage layer contracts, reported API capabilities, and explicit observability boundaries:
 
-![Stratum Storage Internals](docs/assets/ui-internals.png)
+![Stratum Storage Internals](docs/assets/ui-internals.jpg)
 
 ## Quickstart
 
