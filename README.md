@@ -53,6 +53,30 @@ flowchart LR
 
 For a deep dive into write/read paths, on-disk formats, catalog authority, unsafe boundaries, and how all 25 crates fit together, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## Diagnostic Companion UI
+
+Stratum ships with a live React diagnostic companion (`ui/`) backed directly by the buffered Rust LSM engine (plus an isolated browser-only Synthetic mode for teaching and capacity modeling).
+
+### Engine Overview
+Inspect connection readiness, the active sequence number, logical payload accounting, and on-disk SSTable inventory:
+
+![Stratum Engine Overview](docs/assets/ui-overview.png)
+
+### Key Explorer
+Perform exact-byte point lookups, writes, and tombstones with both UTF-8 and raw hexadecimal inspection:
+
+![Stratum Key Explorer](docs/assets/ui-explorer.png)
+
+### Storage & Maintenance
+Trigger explicit memtable flushes and policy compaction while monitoring logical memory charges and maintenance counters:
+
+![Stratum Storage and Maintenance](docs/assets/ui-storage.png)
+
+### Storage Internals
+Explore the storage layer contracts, reported API capabilities, and explicit observability boundaries:
+
+![Stratum Storage Internals](docs/assets/ui-internals.png)
+
 ## Quickstart
 
 ### Option 1: Docker Compose (Recommended)
